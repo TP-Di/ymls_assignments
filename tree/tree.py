@@ -38,6 +38,8 @@ def gini(y):
         labels are equal.
     """
     # YOUR CODE HERE
+
+    return 1 - np.sum((np.unique((y), return_counts=True)[1] / len(y)) ** 2)
     raise NotImplementedError
 
 
@@ -52,6 +54,9 @@ def entropy(y):
         equal. A class that is absent from y adds nothing, so log2(0) must never enter the sum.
     """
     # YOUR CODE HERE
+    p_k = (np.unique((y), return_counts=True)[1] / len(y))
+    return -np.sum(p_k * np.log2(p_k))
+    
     raise NotImplementedError
 
 
@@ -66,6 +71,8 @@ def variance(y):
         ddof=0. This is the mean squared error of the best constant prediction, the mean.
     """
     # YOUR CODE HERE
+    return ((y - y.mean())**2).sum() / len(y)
+
     raise NotImplementedError
 
 
@@ -81,6 +88,8 @@ def mad_median(y):
         prediction, the median.
     """
     # YOUR CODE HERE
+    return (np.abs(y - np.median(y))).sum() / len(y)
+
     raise NotImplementedError
 
 
