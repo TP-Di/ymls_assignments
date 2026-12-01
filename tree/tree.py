@@ -40,7 +40,6 @@ def gini(y):
     # YOUR CODE HERE
 
     return 1 - np.sum((np.unique((y), return_counts=True)[1] / len(y)) ** 2)
-    raise NotImplementedError
 
 
 def entropy(y):
@@ -56,8 +55,6 @@ def entropy(y):
     # YOUR CODE HERE
     p_k = (np.unique((y), return_counts=True)[1] / len(y))
     return -np.sum(p_k * np.log2(p_k))
-    
-    raise NotImplementedError
 
 
 def variance(y):
@@ -72,8 +69,6 @@ def variance(y):
     """
     # YOUR CODE HERE
     return ((y - y.mean())**2).sum() / len(y)
-
-    raise NotImplementedError
 
 
 def mad_median(y):
@@ -90,7 +85,6 @@ def mad_median(y):
     # YOUR CODE HERE
     return (np.abs(y - np.median(y))).sum() / len(y)
 
-    raise NotImplementedError
 
 
 CRITERIA = {"gini": gini, "entropy": entropy, "variance": variance, "mad_median": mad_median}
@@ -115,7 +109,15 @@ def split(X, y, feature, threshold):
         the right part likewise, and n_left + n_right = n. A part may be empty.
     """
     # YOUR CODE HERE
-    raise NotImplementedError
+    
+    threshold_filter = X[:, feature] <= threshold
+
+    X_left = X[threshold_filter]
+    y_left = y[threshold_filter]
+    X_right = X[~threshold_filter]
+    y_right = y[~threshold_filter]
+
+    return X_left, y_left, X_right, y_right
 
 
 def information_gain(y, y_left, y_right, criterion):
@@ -132,7 +134,8 @@ def information_gain(y, y_left, y_right, criterion):
         float: criterion(y) - (n_left * criterion(y_left) + n_right * criterion(y_right)) / n.
     """
     # YOUR CODE HERE
-    raise NotImplementedError
+    return criterion(y) - (len(y_left) * criterion(y_left) + len(y_right) * criterion(y_right)) / len(y)
+
 
 
 # ---------------------------------------------------------------- 3. the best question (2 points)
