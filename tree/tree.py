@@ -171,6 +171,36 @@ def best_split(X, y, criterion, feature_indices=None):
     y_sorted[:i] and y_sorted[i:].
     """
     # YOUR CODE HERE
+
+    best = (None, None, 0) # (feature, threshold, gain)
+
+    X_argsort = np.argsort(X, axis = 0)
+
+    for i in range(len(X[0])):
+        order = X_argsort[:, i]
+        X_col = X[:, i][order]
+        y_col = y[order]
+
+        print(y_col)
+        
+        for j in range(len(X_col) - 1):
+            threshold = (X_col[j] + X_col[j + 1]) / 2
+            if X_col[j] == X_col[j + 1]:
+                # print('skipped')
+                continue 
+
+            y_left = y_col[:j]
+            y_right = y_col[j:]
+
+            gain = information_gain(y_col, y_left, y_right, criterion=criterion)
+
+            if gain > best[2]:
+                best = (i, threshold, gain)
+                print(best)
+
+    return best
+        
+
     raise NotImplementedError
 
 
