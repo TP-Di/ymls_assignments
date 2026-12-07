@@ -45,7 +45,9 @@ def squared_distances(X, centers):
     number, so clip the result at 0 if you use it.
     """
     # YOUR CODE HERE
-    raise NotImplementedError
+
+    return ((X[:, None, :] - centers[None, :, :])**2).sum(axis=2)
+
 
 
 def assign_clusters(X, centers):
@@ -64,7 +66,12 @@ def assign_clusters(X, centers):
                 centre. Its sum is the inertia.
     """
     # YOUR CODE HERE
-    raise NotImplementedError
+    dist = squared_distances(X, centers)
+    labels = dist.argmin(axis = 1)
+    sq_dist = dist.min(axis = 1)
+
+    return labels, sq_dist
+
 
 
 def update_centers(X, labels, n_clusters, sq_dist):
@@ -88,6 +95,21 @@ def update_centers(X, labels, n_clusters, sq_dist):
     np.argsort(-sq_dist, kind="stable") lists the rows from the farthest. Do not change X.
     """
     # YOUR CODE HERE
+
+    centers = np.zeros((n_clusters, X.shape[1]))
+    order = np.argsort(-sq_dist, kind="stable")
+    ptr = 0
+
+    for j in range(n_clusters):
+        mask = labels == j
+        if mask.any():
+            centers[j] = X[mask].mean(axis=0)
+        else:
+            centers[j] = X[order[ptr]]
+            ptr += 1
+    return centers
+
+
     raise NotImplementedError
 
 
