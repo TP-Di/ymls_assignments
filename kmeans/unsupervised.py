@@ -152,8 +152,21 @@ def kmeans_plus_plus(X, n_clusters, rng):
         np.ndarray of shape (n_clusters, d): the chosen rows, in the order they were drawn, as a
         new array (a change of it must not change X).
     """
-    # YOUR CODE HERE
-    raise NotImplementedError
+    n = len(X)
+    centers = [X[rng.integers(n)]]
+    D2 = squared_distances(X, centers[0][None, :])[:, 0]
+
+    for _ in range(n_clusters - 1):
+        if D2.sum() == 0:
+            idx = rng.integers(n)
+        else:
+            idx = rng.choice(n, p=D2 / D2.sum())
+        centers.append(X[idx])
+        D2 = np.minimum(D2, squared_distances(X, X[idx][None, :])[:, 0])
+
+    return np.array(centers)
+
+
 
 
 # ---------------------------------------------------------------- k-means
@@ -229,6 +242,11 @@ class KMeans(ClusterMixin, TransformerMixin, BaseEstimator):
         belong to the centres you return.
         """
         # YOUR CODE HERE
+
+        clusters = assign_clusters(X, centers)
+
+        
+
         raise NotImplementedError
 
     def fit(self, X, y=None):
