@@ -110,7 +110,7 @@ def update_centers(X, labels, n_clusters, sq_dist):
     return centers
 
 
-    raise NotImplementedError
+
 
 
 # ---------------------------------------------------------------- 2. initialisation (1 point)
@@ -245,7 +245,7 @@ class KMeans(ClusterMixin, TransformerMixin, BaseEstimator):
 
         clusters = assign_clusters(X, centers)
 
-        
+
 
         raise NotImplementedError
 
